@@ -24,7 +24,7 @@ Test period: November–December 2024, measured hours only (1,249 hours). Mean o
 | Persistence (speed stays the same) | 5.14 | 8.41 | 11.49 |
 | 90% interval coverage, after calibration | 90% | 91% | 91% |
 
-- **XGBoost is the main model:** as accurate as the LSTM on the test period, better in 17 of 18 walk-forward months, and much faster to train.
+- **XGBoost is the main model:** as accurate as the LSTM on the test period, better in 17 of 18 walk-forward month–horizon pairs (6 months × 3 horizons), and much faster to train.
 - **Neighbouring road cells** lower the error by 2–5%; the **Turkish calendar** (holidays, Ramadan, iftar, school days) matters more at longer horizons. Weather and fuel price events add no measurable gain.
 - **Raw quantile intervals were too narrow** (77–86% coverage). Conformalized quantile regression brings them to **89–91%**.
 - The model is most accurate in stable traffic and weakest at **regime transitions**, when congestion starts or clears.
@@ -87,6 +87,14 @@ results/        results.csv, mlflow.db, calibration predictions
 src/            data loading, processing, features, models, training, calibration
 tests/          pipeline tests (run in CI)
 ```
+
+## Limits
+
+- **Regime transitions are the weak spot.** The largest errors come when congestion starts or clears (around 07:00–09:00, 14:00 and 20:00–23:00).
+- **Weekends are harder,** especially 3 hours ahead (MAE 3.9 vs 3.1 km/h), because the training data contains only about 35 weekends.
+- **One junction, one year.** The model is trained and tested on 2024 data for Mahmutbey only.
+- **The calibration period is not fully independent:** September–October was also used for early stopping.
+- **The demo is a replay** of the test-period forecasts, not a live prediction service.
 
 ## Data and licences
 
